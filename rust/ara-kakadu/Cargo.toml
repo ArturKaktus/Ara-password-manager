@@ -1,0 +1,12 @@
+[package]
+name = "ara-kakadu"
+version.workspace = true
+edition.workspace = true
+
+# Слой работы с аппаратным менеджером паролей «Crypto Kakadu»:
+# последовательный порт, команды cWAY/cREAD/cWRITE, поиск устройства.
+[dependencies]
+ara-core = { path = "../ara-core" }
+serialport = "4"
+# Трассировка обмена с устройством (команды, ответы, подтверждения строк).
+log = "0.4"

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <!-- Версия приложения: её читает окно «О программе» из сборки.
+             При новом релизе поменять здесь, в коде ничего править не нужно. -->
+        <Version>1.0.0</Version>
+        <!-- Compiled bindings: опечатка в пути привязки = ошибка компиляции, а не тихий отказ. -->
+        <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+        <!-- Иконка приложения (exe и ярлыки): файл лежит в Assets\. -->
+        <ApplicationIcon>Assets\ara-logo.ico</ApplicationIcon>
+        <!-- Автор: отображается в свойствах файла Windows. -->
+        <Company>Milovidov Artur</Company>
+        <Authors>Milovidov Artur</Authors>
+        <Copyright>Milovidov Artur</Copyright>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" Version="12.0.4" />
+        <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.0.0" />
+        <PackageReference Include="Avalonia.Desktop" Version="12.0.4" />
+        <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.4" />
+        <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.4" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.0-preview.4.26230.115" />
+        <!-- Диагностика - только в Debug-конфигурации. -->
+        <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.1" Condition="'$(Configuration)' == 'Debug'" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- .axaml компилируются автоматически средствами Avalonia SDK;
+             AvaloniaResource добавлен для будущих ресурсов (иконки, шрифты и т.п.). -->
+        <AvaloniaResource Include="Assets/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- Файлы драйвера устройства (STM Virtual COM Port): кладём рядом
+             с приложением - их использует кнопка установки в настройках. -->
+        <None Include="Drivers/**" CopyToOutputDirectory="PreserveNewest" />
+        <!-- Мост ядра: build.ps1 кладёт его в Native\, сюда же копируется
+             при сборке - приложение ищет exe в папке Native\. -->
+        <None Include="Native/ara-bridge.exe" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>

@@ -1,0 +1,20 @@
+[package]
+name = "ara-cli"
+version.workspace = true
+edition.workspace = true
+description = "Консольный клиент ядра Ara PM: проверка хранилища, генератора и устройства без UI."
+
+# Бинарь называется ara-cli.exe (дефолтное имя = имя пакета, так что
+# отдельный [lib]/[[bin]] не нужен).
+[dependencies]
+# Ядро: модели, хранилище, крипто, генератор, протокол устройства.
+ara-core = { path = "../ara-core" }
+# Драйвер Kakadu: сканер портов и отправка команд (для команд устройства).
+ara-kakadu = { path = "../ara-kakadu" }
+# Разбор аргументов командной строки (derive-API).
+clap = { version = "4", features = ["derive"] }
+# DTO файла хранилища (та же форма JSON, что и у моста).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Скрытый ввод пароля в терминале (без эхо).
+rpassword = "7"

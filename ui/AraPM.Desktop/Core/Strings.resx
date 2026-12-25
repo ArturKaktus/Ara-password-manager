@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Таблица строк интерфейса (НЕЙТРАЛЬНЫЙ язык - английский).
+       Каждый ключ - строка UI; переводы - в Strings.<код>.resx
+       (например, Strings.ru.resx). Файл открывается Visual Studio
+       как таблица «ключ / значение». Новые строки добавлять сюда и
+       во все языковые файлы; ключ не найден => показывается сам ключ.
+       Плейсхолдеры {0}, {1} подставляет Localizer.T(key, args).
+       Значения протокола ("None"/"Tab"/"Enter") сюда НЕ входят -
+       это данные контракта моста, а не текст интерфейса. -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="app.title" xml:space="preserve"><value>Ara Password Manager</value></data>
+  <data name="status.no_vault" xml:space="preserve"><value>No vault opened</value></data>
+  <data name="status.searching" xml:space="preserve"><value>Searching</value></data>
+  <data name="status.connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="status.busy" xml:space="preserve"><value>Busy</value></data>
+  <data name="status.disconnected" xml:space="preserve"><value>Disconnected</value></data>
+  <data name="status.error" xml:space="preserve"><value>Error</value></data>
+
+  <data name="menu.file" xml:space="preserve"><value>File</value></data>
+  <data name="menu.device" xml:space="preserve"><value>Device</value></data>
+  <data name="menu.tools" xml:space="preserve"><value>Tools</value></data>
+  <data name="menu.new_vault" xml:space="preserve"><value>New vault</value></data>
+  <data name="menu.open_vault" xml:space="preserve"><value>Open vault</value></data>
+  <data name="menu.save_vault" xml:space="preserve"><value>Save vault</value></data>
+  <data name="menu.write_device" xml:space="preserve"><value>Write to device</value></data>
+  <data name="menu.read_device" xml:space="preserve"><value>Read from device</value></data>
+  <data name="menu.settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="menu.about" xml:space="preserve"><value>About</value></data>
+
+  <data name="col.title" xml:space="preserve"><value>Title</value></data>
+  <data name="col.login" xml:space="preserve"><value>Login</value></data>
+  <data name="col.password" xml:space="preserve"><value>Password</value></data>
+  <data name="col.url" xml:space="preserve"><value>URL</value></data>
+
+  <data name="ctx.create_group" xml:space="preserve"><value>Create group</value></data>
+  <data name="ctx.rename_group" xml:space="preserve"><value>Rename group</value></data>
+  <data name="ctx.delete_group" xml:space="preserve"><value>Delete group</value></data>
+  <data name="ctx.create_record" xml:space="preserve"><value>Create record</value></data>
+  <data name="ctx.edit_record" xml:space="preserve"><value>Edit record</value></data>
+  <data name="ctx.delete_record" xml:space="preserve"><value>Delete record</value></data>
+  <data name="ctx.show_password" xml:space="preserve"><value>Show password</value></data>
+  <data name="ctx.hide_password" xml:space="preserve"><value>Hide password</value></data>
+
+  <data name="tree.root_title" xml:space="preserve"><value>Root</value></data>
+
+  <data name="btn.ok" xml:space="preserve"><value>OK</value></data>
+  <data name="btn.cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="btn.edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="btn.delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="btn.show" xml:space="preserve"><value>Show</value></data>
+  <data name="btn.hide" xml:space="preserve"><value>Hide</value></data>
+  <data name="btn.generate" xml:space="preserve"><value>Generate</value></data>
+  <data name="btn.check_update" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="btn.update" xml:space="preserve"><value>Update</value></data>
+  <data name="btn.close" xml:space="preserve"><value>Close</value></data>
+  <data name="btn.install_driver" xml:space="preserve"><value>Install driver</value></data>
+
+  <data name="dlg.window_title" xml:space="preserve"><value>Password</value></data>
+  <data name="dlg.text_input_title" xml:space="preserve"><value>Input</value></data>
+  <data name="dlg.confirm_title" xml:space="preserve"><value>Confirm</value></data>
+  <data name="dlg.new_password_prompt" xml:space="preserve"><value>Enter new vault password</value></data>
+  <data name="dlg.open_password_prompt" xml:space="preserve"><value>Enter vault password</value></data>
+  <data name="dlg.confirm_password" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="dlg.show_password" xml:space="preserve"><value>Show password</value></data>
+  <data name="dlg.password_watermark" xml:space="preserve"><value>Password</value></data>
+  <data name="dlg.edit_record_title" xml:space="preserve"><value>Edit record</value></data>
+  <data name="dlg.new_record_title" xml:space="preserve"><value>New record</value></data>
+  <data name="dlg.record_title" xml:space="preserve"><value>Title</value></data>
+  <data name="dlg.record_login" xml:space="preserve"><value>Login</value></data>
+  <data name="dlg.record_url" xml:space="preserve"><value>URL</value></data>
+  <data name="dlg.record_password" xml:space="preserve"><value>Password</value></data>
+  <data name="dlg.after_fields" xml:space="preserve"><value>Trailing symbols inserted by the device:</value></data>
+  <data name="dlg.after_login" xml:space="preserve"><value>After login</value></data>
+  <data name="dlg.after_password" xml:space="preserve"><value>After password</value></data>
+  <data name="dlg.after_url" xml:space="preserve"><value>After URL</value></data>
+  <data name="dlg.group_title_prompt" xml:space="preserve"><value>Enter group name</value></data>
+  <data name="dlg.create_group_title" xml:space="preserve"><value>Create group</value></data>
+  <data name="dlg.device_pin_title" xml:space="preserve"><value>Device sync</value></data>
+  <data name="dlg.device_pin_prompt" xml:space="preserve"><value>Enter 4-digit PIN</value></data>
+  <data name="dlg.delete_group_confirm" xml:space="preserve"><value>Delete folder "{0}" with all its records?</value></data>
+  <data name="dlg.delete_confirm" xml:space="preserve"><value>Delete this record?</value></data>
+  <data name="dlg.save_title" xml:space="preserve"><value>Save vault file</value></data>
+  <data name="dlg.open_title" xml:space="preserve"><value>Open vault file</value></data>
+  <data name="dlg.settings_title" xml:space="preserve"><value>Settings</value></data>
+  <data name="dlg.password_mismatch" xml:space="preserve"><value>Passwords do not match. Try again.</value></data>
+  <data name="dlg.password_required" xml:space="preserve"><value>Password is required</value></data>
+  <data name="dlg.about_title" xml:space="preserve"><value>About the program</value></data>
+
+  <!-- Окно «О программе»: автор и участники (роль и ссылка на git -
+       в значении; имена не локализируются). -->
+  <data name="about.author_label" xml:space="preserve"><value>Author</value></data>
+  <data name="about.author.name" xml:space="preserve"><value>Milovidov Artur</value></data>
+  <data name="about.author.role" xml:space="preserve"><value>Creator, Code</value></data>
+  <data name="about.author.url" xml:space="preserve"><value>https://github.com/ArturKaktus/</value></data>
+  <data name="about.contributors_label" xml:space="preserve"><value>Contributors</value></data>
+  <data name="about.contributor.name" xml:space="preserve"><value>Fen Anton</value></data>
+  <data name="about.contributor.role" xml:space="preserve"><value>QA</value></data>
+  <data name="about.contributor.url" xml:space="preserve"><value>https://github.com/kartograferus</value></data>
+  <data name="about.version_label" xml:space="preserve"><value>Current version</value></data>
+  <data name="about.available_label" xml:space="preserve"><value>Available version</value></data>
+  <data name="about.available" xml:space="preserve"><value>not available</value></data>
+
+  <data name="settings.section.interface" xml:space="preserve"><value>Interface</value></data>
+  <data name="settings.section.devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="settings.language" xml:space="preserve"><value>Language</value></data>
+  <data name="settings.theme" xml:space="preserve"><value>Color theme</value></data>
+  <data name="settings.theme.light" xml:space="preserve"><value>Light</value></data>
+  <data name="settings.theme.dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="settings.devices_enabled" xml:space="preserve"><value>Work with device</value></data>
+  <data name="settings.driver_not_found" xml:space="preserve"><value>Driver files not found (Drivers folder is missing).</value></data>
+  <data name="settings.driver_install_failed" xml:space="preserve"><value>Driver installation failed. Confirm the administrator prompt and try again.</value></data>
+
+  <!-- Имена языков: всегда пишутся на СВОЁМ языке (правило для
+       списков выбора языка). -->
+  <data name="lang.en" xml:space="preserve"><value>English</value></data>
+  <data name="lang.ru" xml:space="preserve"><value>Русский</value></data>
+
+  <data name="error.wrong_password" xml:space="preserve"><value>Wrong vault password</value></data>
+  <data name="error.vault_not_opened" xml:space="preserve"><value>Open or create a vault first</value></data>
+  <data name="error.not_found" xml:space="preserve"><value>Item not found</value></data>
+  <data name="error.device_not_connected" xml:space="preserve"><value>Device is not connected</value></data>
+  <data name="error.device_disabled" xml:space="preserve"><value>Device operations are disabled in settings</value></data>
+  <data name="error.bridge_not_found" xml:space="preserve"><value>ara-bridge.exe not found. Run build.ps1 or set ARA_BRIDGE_PATH.</value></data>
+  <data name="error.bridge_disconnected" xml:space="preserve"><value>Connection to ara-bridge lost</value></data>
+  <data name="error.no_records" xml:space="preserve"><value>No records to write</value></data>
+  <data name="error.generic" xml:space="preserve"><value>Operation failed</value></data>
+  <data name="error.empty_title" xml:space="preserve"><value>Title is required</value></data>
+  <data name="error.pin_invalid" xml:space="preserve"><value>Sync PIN must be exactly 4 digits</value></data>
+
+  <data name="msg.vault_cleared" xml:space="preserve"><value>All data cleared; vault is empty</value></data>
+  <data name="msg.vault_opened" xml:space="preserve"><value>Vault opened</value></data>
+  <data name="msg.vault_saved" xml:space="preserve"><value>Vault saved</value></data>
+  <data name="msg.record_created" xml:space="preserve"><value>Record created</value></data>
+  <data name="msg.records_updated" xml:space="preserve"><value>Record updated</value></data>
+  <data name="msg.records_deleted" xml:space="preserve"><value>Record deleted</value></data>
+  <data name="msg.group_created" xml:space="preserve"><value>Group created</value></data>
+  <data name="msg.group_renamed" xml:space="preserve"><value>Group renamed</value></data>
+  <data name="msg.group_deleted" xml:space="preserve"><value>Group deleted. Records removed: {0}</value></data>
+  <data name="msg.sync_write_success" xml:space="preserve"><value>Records written to device</value></data>
+  <data name="msg.sync_read_success" xml:space="preserve"><value>Received {0} record(s) from device</value></data>
+  <data name="msg.search_started" xml:space="preserve"><value>Device search started</value></data>
+  <data name="msg.vault_in_memory" xml:space="preserve"><value>Vault created in memory. Save it to a file to keep changes</value></data>
+  <data name="msg.update_stub" xml:space="preserve"><value>Update mechanism is not implemented yet</value></data>
+
+  <!-- Имя бренда - не локализуется (см. docs/UI_GUIDELINES.md). -->
+  <data name="device.name" xml:space="preserve"><value>Crypto Kakadu</value></data>
+</root>
