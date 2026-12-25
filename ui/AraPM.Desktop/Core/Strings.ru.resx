@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- Русские строки интерфейса. Ключи - как в Strings.resx (нейтральный
+       язык - английский). Ключ, отсутствующий здесь, берётся из
+       нейтрального файла; отсутствующий везде - показывается как ключ.
+       Плейсхолдеры {0}, {1} должны совпадать по номерам с нейтральным
+       файлом. -->
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <data name="app.title" xml:space="preserve"><value>Менеджер паролей Ara</value></data>
+  <data name="status.no_vault" xml:space="preserve"><value>Хранилище не открыто</value></data>
+  <data name="status.searching" xml:space="preserve"><value>Поиск</value></data>
+  <data name="status.connected" xml:space="preserve"><value>Подключено</value></data>
+  <data name="status.busy" xml:space="preserve"><value>Занято</value></data>
+  <data name="status.disconnected" xml:space="preserve"><value>Отключено</value></data>
+  <data name="status.error" xml:space="preserve"><value>Ошибка</value></data>
+
+  <data name="menu.file" xml:space="preserve"><value>Файл</value></data>
+  <data name="menu.device" xml:space="preserve"><value>Устройство</value></data>
+  <data name="menu.tools" xml:space="preserve"><value>Инструменты</value></data>
+  <data name="menu.new_vault" xml:space="preserve"><value>Новое хранилище</value></data>
+  <data name="menu.open_vault" xml:space="preserve"><value>Открыть хранилище</value></data>
+  <data name="menu.save_vault" xml:space="preserve"><value>Сохранить хранилище</value></data>
+  <data name="menu.write_device" xml:space="preserve"><value>Записать на устройство</value></data>
+  <data name="menu.read_device" xml:space="preserve"><value>Прочитать с устройства</value></data>
+  <data name="menu.settings" xml:space="preserve"><value>Настройки</value></data>
+  <data name="menu.about" xml:space="preserve"><value>О программе</value></data>
+
+  <data name="col.title" xml:space="preserve"><value>Название</value></data>
+  <data name="col.login" xml:space="preserve"><value>Логин</value></data>
+  <data name="col.password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="col.url" xml:space="preserve"><value>URL</value></data>
+
+  <data name="ctx.create_group" xml:space="preserve"><value>Создать группу</value></data>
+  <data name="ctx.rename_group" xml:space="preserve"><value>Переименовать группу</value></data>
+  <data name="ctx.delete_group" xml:space="preserve"><value>Удалить группу</value></data>
+  <data name="ctx.create_record" xml:space="preserve"><value>Создать запись</value></data>
+  <data name="ctx.edit_record" xml:space="preserve"><value>Редактировать запись</value></data>
+  <data name="ctx.delete_record" xml:space="preserve"><value>Удалить запись</value></data>
+  <data name="ctx.show_password" xml:space="preserve"><value>Показать пароль</value></data>
+  <data name="ctx.hide_password" xml:space="preserve"><value>Скрыть пароль</value></data>
+
+  <data name="tree.root_title" xml:space="preserve"><value>Корневая папка</value></data>
+
+  <data name="btn.ok" xml:space="preserve"><value>ОК</value></data>
+  <data name="btn.cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="btn.edit" xml:space="preserve"><value>Изменить</value></data>
+  <data name="btn.delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="btn.show" xml:space="preserve"><value>Показать</value></data>
+  <data name="btn.hide" xml:space="preserve"><value>Скрыть</value></data>
+  <data name="btn.generate" xml:space="preserve"><value>Сгенерировать</value></data>
+  <data name="btn.check_update" xml:space="preserve"><value>Проверить обновление</value></data>
+  <data name="btn.update" xml:space="preserve"><value>Обновить</value></data>
+  <data name="btn.close" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="btn.install_driver" xml:space="preserve"><value>Установить драйвер</value></data>
+
+  <data name="dlg.window_title" xml:space="preserve"><value>Пароль</value></data>
+  <data name="dlg.text_input_title" xml:space="preserve"><value>Ввод</value></data>
+  <data name="dlg.confirm_title" xml:space="preserve"><value>Подтверждение</value></data>
+  <data name="dlg.new_password_prompt" xml:space="preserve"><value>Введите новый пароль хранилища</value></data>
+  <data name="dlg.open_password_prompt" xml:space="preserve"><value>Введите пароль хранилища</value></data>
+  <data name="dlg.confirm_password" xml:space="preserve"><value>Подтвердите пароль</value></data>
+  <data name="dlg.show_password" xml:space="preserve"><value>Показать пароль</value></data>
+  <data name="dlg.password_watermark" xml:space="preserve"><value>Пароль</value></data>
+  <data name="dlg.edit_record_title" xml:space="preserve"><value>Редактирование записи</value></data>
+  <data name="dlg.new_record_title" xml:space="preserve"><value>Новая запись</value></data>
+  <data name="dlg.record_title" xml:space="preserve"><value>Название</value></data>
+  <data name="dlg.record_login" xml:space="preserve"><value>Логин</value></data>
+  <data name="dlg.record_url" xml:space="preserve"><value>URL</value></data>
+  <data name="dlg.record_password" xml:space="preserve"><value>Пароль</value></data>
+  <data name="dlg.after_fields" xml:space="preserve"><value>Символы, вставляемые устройством после полей:</value></data>
+  <data name="dlg.after_login" xml:space="preserve"><value>После логина</value></data>
+  <data name="dlg.after_password" xml:space="preserve"><value>После пароля</value></data>
+  <data name="dlg.after_url" xml:space="preserve"><value>После URL</value></data>
+  <data name="dlg.group_title_prompt" xml:space="preserve"><value>Введите название папки</value></data>
+  <data name="dlg.create_group_title" xml:space="preserve"><value>Создание группы</value></data>
+  <data name="dlg.device_pin_title" xml:space="preserve"><value>Синхронизация устройства</value></data>
+  <data name="dlg.device_pin_prompt" xml:space="preserve"><value>Введите 4-значный PIN</value></data>
+  <data name="dlg.delete_group_confirm" xml:space="preserve"><value>Удалить папку «{0}» со всеми записями?</value></data>
+  <data name="dlg.delete_confirm" xml:space="preserve"><value>Удалить эту запись?</value></data>
+  <data name="dlg.save_title" xml:space="preserve"><value>Сохранить файл хранилища</value></data>
+  <data name="dlg.open_title" xml:space="preserve"><value>Открыть файл хранилища</value></data>
+  <data name="dlg.settings_title" xml:space="preserve"><value>Настройки</value></data>
+  <data name="dlg.password_mismatch" xml:space="preserve"><value>Пароли не совпадают. Введите ещё раз.</value></data>
+  <data name="dlg.password_required" xml:space="preserve"><value>Пароль обязателен</value></data>
+  <data name="dlg.about_title" xml:space="preserve"><value>О программе</value></data>
+
+  <data name="about.author_label" xml:space="preserve"><value>Автор</value></data>
+  <data name="about.author.name" xml:space="preserve"><value>Milovidov Artur</value></data>
+  <data name="about.author.role" xml:space="preserve"><value>Creator, Code</value></data>
+  <data name="about.author.url" xml:space="preserve"><value>https://github.com/ArturKaktus/</value></data>
+  <data name="about.contributors_label" xml:space="preserve"><value>Участники</value></data>
+  <data name="about.contributor.name" xml:space="preserve"><value>Fen Anton</value></data>
+  <data name="about.contributor.role" xml:space="preserve"><value>QA</value></data>
+  <data name="about.contributor.url" xml:space="preserve"><value>https://github.com/kartograferus</value></data>
+  <data name="about.version_label" xml:space="preserve"><value>Текущая версия</value></data>
+  <data name="about.available_label" xml:space="preserve"><value>Доступная версия</value></data>
+  <data name="about.available" xml:space="preserve"><value>недоступна</value></data>
+
+  <data name="settings.section.interface" xml:space="preserve"><value>Интерфейс</value></data>
+  <data name="settings.section.devices" xml:space="preserve"><value>Устройства</value></data>
+  <data name="settings.language" xml:space="preserve"><value>Язык</value></data>
+  <data name="settings.theme" xml:space="preserve"><value>Цветовая тема</value></data>
+  <data name="settings.theme.light" xml:space="preserve"><value>Светлая</value></data>
+  <data name="settings.theme.dark" xml:space="preserve"><value>Тёмная</value></data>
+  <data name="settings.devices_enabled" xml:space="preserve"><value>Работать с устройством</value></data>
+  <data name="settings.driver_not_found" xml:space="preserve"><value>Файлы драйвера не найдены (папка Drivers отсутствует).</value></data>
+  <data name="settings.driver_install_failed" xml:space="preserve"><value>Не удалось установить драйвер. Подтвердите запрос администратора и повторите.</value></data>
+
+  <!-- Имена языков: всегда на СВОЁМ языке. -->
+  <data name="lang.en" xml:space="preserve"><value>English</value></data>
+  <data name="lang.ru" xml:space="preserve"><value>Русский</value></data>
+
+  <data name="error.wrong_password" xml:space="preserve"><value>Неверный пароль хранилища</value></data>
+  <data name="error.vault_not_opened" xml:space="preserve"><value>Сначала откройте или создайте хранилище</value></data>
+  <data name="error.not_found" xml:space="preserve"><value>Элемент не найден</value></data>
+  <data name="error.device_not_connected" xml:space="preserve"><value>Устройство не подключено</value></data>
+  <data name="error.device_disabled" xml:space="preserve"><value>Работа с устройством отключена в настройках</value></data>
+  <data name="error.bridge_not_found" xml:space="preserve"><value>Не найден ara-bridge.exe. Запустите build.ps1 или задайте ARA_BRIDGE_PATH.</value></data>
+  <data name="error.bridge_disconnected" xml:space="preserve"><value>Соединение с мостом ara-bridge потеряно</value></data>
+  <data name="error.no_records" xml:space="preserve"><value>Нет записей для записи</value></data>
+  <data name="error.generic" xml:space="preserve"><value>Операция не выполнена</value></data>
+  <data name="error.empty_title" xml:space="preserve"><value>Требуется название</value></data>
+  <data name="error.pin_invalid" xml:space="preserve"><value>PIN синхронизации - ровно 4 цифры</value></data>
+
+  <data name="msg.vault_cleared" xml:space="preserve"><value>Все данные очищены, хранилище пустое</value></data>
+  <data name="msg.vault_opened" xml:space="preserve"><value>Хранилище открыто</value></data>
+  <data name="msg.vault_saved" xml:space="preserve"><value>Хранилище сохранено</value></data>
+  <data name="msg.record_created" xml:space="preserve"><value>Запись создана</value></data>
+  <data name="msg.records_updated" xml:space="preserve"><value>Запись обновлена</value></data>
+  <data name="msg.records_deleted" xml:space="preserve"><value>Запись удалена</value></data>
+  <data name="msg.group_created" xml:space="preserve"><value>Папка создана</value></data>
+  <data name="msg.group_renamed" xml:space="preserve"><value>Папка переименована</value></data>
+  <data name="msg.group_deleted" xml:space="preserve"><value>Папка удалена. Удалено записей: {0}</value></data>
+  <data name="msg.sync_write_success" xml:space="preserve"><value>Записи отправлены на устройство</value></data>
+  <data name="msg.sync_read_success" xml:space="preserve"><value>Получено записей с устройства: {0}</value></data>
+  <data name="msg.search_started" xml:space="preserve"><value>Поиск устройства запущен</value></data>
+  <data name="msg.vault_in_memory" xml:space="preserve"><value>Хранилище создано в памяти. Сохраните его в файл, чтобы изменения не пропали</value></data>
+  <data name="msg.update_stub" xml:space="preserve"><value>Механизм обновления пока не реализован</value></data>
+
+  <!-- Имя бренда - не локализуется. -->
+  <data name="device.name" xml:space="preserve"><value>Crypto Kakadu</value></data>
+</root>

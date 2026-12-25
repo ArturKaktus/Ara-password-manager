@@ -1,0 +1,28 @@
+[package]
+name = "ara-core"
+version.workspace = true
+edition.workspace = true
+
+# Библиотека ядра: модели, хранилище (vault), криптография файла,
+# генератор паролей и формат обмена записями с устройством Kakadu.
+[dependencies]
+# AES-256 (ECB) - формат файла .kkd. Поблочный режим собираем вручную
+# поверх `cipher`-трейтов: у crate `aes` нет feature `ecb`.
+aes = "0.8"
+# Трейты поблочного шифрования (нужны фичи alloc + block-padding:
+# у cipher 0.4.4 default-фич нет).
+cipher = { version = "0.4", features = ["alloc", "block-padding"] }
+# CSPRNG для генератора паролей.
+rand = "0.9"
+# Windows-1251 - кодировка полей строк устройства Crypto Kakadu
+# (официальный протокол обмена использует CP1251, не UTF-8).
+encoding_rs = "0.8"
+# Сериализация моделей в JSON (файл хранилища и RPC-мост).
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# SHA-256 - ключ шифрования .kkd (SHA-256(password)).
+sha2 = "0.10"
+# Логирование: трассировка шагов ядра (что читается/пишется в устройство).
+# Секреты (PIN, пароли) в логи никогда не выводятся.
+# Фича `alloc` нужна для set_boxed_logger (общий логгер в куче).
+log = { version = "0.4", features = ["alloc"] }

@@ -1,0 +1,3 @@
+# Папка для ara-bridge.exe: build.ps1 копирует сюда бинарник моста.
+# RustBridgeClient ищет его в порядке: ARA_BRIDGE_PATH → Native/ara-bridge.exe
+# → rust/target/release/ara-bridge.exe (поиск вверх от bin-папки, до 6 уровней).

@@ -1,0 +1,113 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AraPM.Desktop.ViewModels"
+        x:Class="AraPM.Desktop.Views.MainWindow"
+        Name="root"
+        Title="{Binding Texts.AppTitle}"
+        Icon="avares://AraPM.Desktop/Assets/ara-logo.ico"
+        Width="1100" Height="700"
+        x:DataType="vm:MainViewModel">
+
+  <Panel>
+    <DockPanel>
+
+      <!-- Меню: содержимое строит UiBuilder (рефлексия по [UiButton] в
+           MenuViewModel) в code-behind; секция Device скрывается, если
+           работа с устройством выключена в настройках. -->
+      <Menu DockPanel.Dock="Top" Name="mainMenu" />
+
+      <!-- Нижняя полоса: состояние устройства (скрывается при выключенных
+           устройствах) + статус-сообщение. Без хардкода цвета: фон —
+           из темы (светлая/тёмная). -->
+      <DockPanel DockPanel.Dock="Bottom" LastChildFill="False">
+        <Border Padding="8,4">
+          <DockPanel>
+            <StackPanel Orientation="Horizontal"
+                        IsVisible="{Binding IsDeviceEnabled}">
+              <TextBlock Text="{Binding Device.DeviceName}"
+                         Margin="0,0,8,0"
+                         VerticalAlignment="Center" />
+              <Ellipse Width="12" Height="12"
+                       Fill="{Binding Device.StatusBrush}"
+                       VerticalAlignment="Center" />
+              <TextBlock Text="{Binding Device.StateText}"
+                         Margin="8,0,16,0"
+                         VerticalAlignment="Center" />
+            </StackPanel>
+            <!-- Текст статуса ВРЕМЕННО скрыт
+                 (код не удалять: убрать IsVisible, чтобы вернуть). -->
+            <TextBlock Text="{Binding StatusMessage}"
+                       VerticalAlignment="Center"
+                       Foreground="Gray"
+                       IsVisible="False" />
+          </DockPanel>
+        </Border>
+      </DockPanel>
+
+      <!-- Центр: дерево групп слева, таблица записей справа, между ними —
+           вертикальная черта (Separator) для визуального разделения.
+           Контекстные меню (создать/переименовать/удалить группу;
+           создать/редактировать/удалить запись, показать/скрыть пароль)
+           навешиваются в code-behind через UiBuilder. -->
+      <Grid ColumnSpacing="8">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="2.2*" />
+        </Grid.ColumnDefinitions>
+
+        <TreeView Grid.Column="0"
+                  Name="tree"
+                  Margin="8"
+                  ItemsSource="{Binding Groups.RootNodes}">
+          <TreeView.ItemTemplate>
+            <TreeDataTemplate DataType="vm:GroupTreeNode"
+                              ItemsSource="{Binding Children}">
+              <TextBlock Text="{Binding Title}" />
+            </TreeDataTemplate>
+          </TreeView.ItemTemplate>
+        </TreeView>
+
+        <!-- Черта между деревом и таблицей-->
+        <Border Grid.Column="1"
+                Width="1"
+                Background="#66808080"
+                Margin="0,8" />
+
+        <!-- Таблица записей: только Название, Логин, Пароль, URL.
+             Заголовки колонок ставятся из code-behind (Localizer),
+             кол-во колонок фиксировано. Выбор строки — TwoWay-привязка
+             к Records.SelectedRow (нужен контекстному меню).
+             Обёртка recordsArea: контекстное меню вешается на неё, чтобы
+             оно открывалось при клике ПКМ. Колонки: три со star-шириной +
+             последняя с фиксированной — все четыре перетаскиваются мышью
+             (CanUserResizeColumns; у последней star-колонки resize
+             заблокирован Avalonia, поэтому ей задана пиксельная ширина). -->
+        <Border Grid.Column="2"
+                Name="recordsArea"
+                Margin="0,8,8,0">
+          <DataGrid Name="recordsGrid"
+                    ItemsSource="{Binding Records.Rows}"
+                    SelectedItem="{Binding Records.SelectedRow, Mode=TwoWay}"
+                    AutoGenerateColumns="False"
+                    IsReadOnly="True"
+                    CanUserResizeColumns="True">
+            <DataGrid.Columns>
+              <DataGridTextColumn Binding="{Binding Title}" Width="*" />
+              <DataGridTextColumn Binding="{Binding Login}" Width="*" />
+              <DataGridTemplateColumn Width="*">
+                <DataGridTemplateColumn.CellTemplate>
+                  <DataTemplate x:DataType="vm:RecordRow">
+                    <TextBlock Text="{Binding PasswordShown}"
+                               VerticalAlignment="Center" />
+                  </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+              </DataGridTemplateColumn>
+              <DataGridTextColumn Binding="{Binding Url}" Width="240" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Border>
+      </Grid>
+    </DockPanel>
+  </Panel>
+</Window>

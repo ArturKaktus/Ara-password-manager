@@ -452,3 +452,20 @@ $RECYCLE.BIN/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+
+
+# Rust
+rust/target/
+
+# Сборка установщика
+dist/
+
+# .NET
+bin/
+obj/
+ui/AraPM.Desktop/Native/*.exe
+
+
+# Данные
+*.kkd
+*.apk

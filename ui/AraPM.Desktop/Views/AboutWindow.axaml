@@ -1,0 +1,69 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AraPM.Desktop.Views.AboutWindow"
+        Width="480" Height="440"
+        CanResize="False"
+        ShowInTaskbar="False"
+        x:DataType="local:AboutWindow"
+        Title="{Binding TitleLabel}"
+        xmlns:local="using:AraPM.Desktop.Views">
+
+  <Window.Styles>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+  </Window.Styles>
+
+  <DockPanel Margin="16">
+    <StackPanel Name="buttonsHost"
+                DockPanel.Dock="Bottom"
+                Orientation="Horizontal"
+                HorizontalAlignment="Right"
+                Spacing="8" />
+
+    <StackPanel Spacing="8">
+      <TextBlock Text="{Binding AppName}" FontWeight="Bold" FontSize="16" />
+
+      <TextBlock Text="{Binding AuthorLabel}" FontSize="12" Foreground="Gray" />
+      <Border BorderBrush="#40808080" BorderThickness="1" CornerRadius="4" Padding="8,6">
+        <StackPanel Spacing="4">
+          <TextBlock Text="{Binding AuthorNameRole}" />
+          <Button Classes="link"
+                  Command="{Binding OpenLinkCommand}"
+                  CommandParameter="{Binding AuthorUrl}">
+            <TextBlock Text="{Binding AuthorUrl}"
+                       TextDecorations="Underline"
+                       Foreground="#2563EB" />
+          </Button>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="{Binding ContributorsLabel}" FontSize="12" Foreground="Gray" />
+      <Border BorderBrush="#40808080" BorderThickness="1" CornerRadius="4" Padding="8,6">
+        <StackPanel Spacing="4">
+          <TextBlock Text="{Binding ContributorNameRole}" />
+          <Button Classes="link"
+                  Command="{Binding OpenLinkCommand}"
+                  CommandParameter="{Binding ContributorUrl}">
+            <TextBlock Text="{Binding ContributorUrl}"
+                       TextDecorations="Underline"
+                       Foreground="#2563EB" />
+          </Button>
+        </StackPanel>
+      </Border>
+
+      <TextBlock Text="{Binding VersionLine}" />
+      <!-- Строка «доступная версия» ВРЕМЕННО скрыта (механизм обновления
+           не реализован) - код не удалять: убрать IsVisible, когда
+           механизм появится. -->
+      <TextBlock Text="{Binding AvailableLine}" IsVisible="False" />
+
+      <!-- Служебный статус: кнопки обновления - заглушки (механизм
+           обновления пока не реализован), показывают msg.update_stub. -->
+      <TextBlock Name="statusLabel" FontSize="12" Foreground="Gray" IsVisible="False" TextWrapping="Wrap" />
+    </StackPanel>
+  </DockPanel>
+</Window>
