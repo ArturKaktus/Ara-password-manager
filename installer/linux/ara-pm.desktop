@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Ara Password Manager
+Comment=Менеджер паролей Ara
+Exec=AraPM.Desktop
+Icon=ara-pm
+Terminal=false
+Categories=Utility;Security;
+Keywords=password;manager;vault;

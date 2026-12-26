@@ -1,8 +1,9 @@
 ; Установщик «Менеджера паролей Ara» (Inno Setup 6).
 ;
-; Сборка: installer\build.ps1 — он читает версию из csproj, публикует
-; self-contained-сборку UI (win-x64, .NET встроен) и вызывает ISCC:
-;   powershell -ExecutionPolicy Bypass -File installer\build.ps1
+; Сборка: installer\windows\build.ps1 — он читает версию из файла VERSION
+; в корне репозитория, публикует self-contained-сборку UI (win-x64,
+; .NET встроен) и вызывает ISCC:
+;   powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1
 ;
 ; Приложение работает без прав администратора (устанавливается в
 ; профиль пользователя); драйвер устройства ставится из самого
@@ -13,10 +14,10 @@
 #define MyAppExeName "AraPM.Desktop.exe"
 #define MyAppPublisher "Milovidov Artur"
 
-; Версия берётся из приложения (csproj <Version>) и передаётся ISCC
-; параметром /DMyAppVersion=...
+; Версия берётся из файла VERSION (единый источник для ядра, UI и
+; установщика) и передаётся ISCC параметром /DMyAppVersion=...
 #ifndef MyAppVersion
-  #error MyAppVersion не задан — собирайте через installer\build.ps1
+  #error MyAppVersion не задан — собирайте через installer\windows\build.ps1
 #endif
 
 [Setup]
@@ -27,14 +28,14 @@ AppPublisher={#MyAppPublisher}
 DefaultDirName={localappdata}\Programs\Ara Password Manager
 DefaultGroupName={#MyAppNameRu}
 DisableProgramGroupPage=yes
-OutputDir=..\dist
+OutputDir=..\..\dist
 OutputBaseFilename=AraPM-Setup-{#MyAppVersion}
 Compression=lzma2/max
 SolidCompression=yes
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 WizardStyle=modern
-SetupIconFile=..\ui\AraPM.Desktop\Assets\ara-logo.ico
+SetupIconFile=..\..\ui\AraPM.Desktop\Assets\ara-logo.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 ArchitecturesInstallIn64BitMode=x64compatible
 
@@ -49,7 +50,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 ; Self-contained-публикация UI (win-x64): .NET-рантайм встроен, система
 ; чистая — работать будет. Плюс драйверы (Drivers\), мост ядра
 ; (Native\ara-bridge.exe), локали ru\.
-Source: "..\ui\AraPM.Desktop\bin\publish-win-x64\*"; DestDir: "{app}"; \
+Source: "..\..\ui\AraPM.Desktop\bin\publish-win-x64\*"; DestDir: "{app}"; \
     Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
