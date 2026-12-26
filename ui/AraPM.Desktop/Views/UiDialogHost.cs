@@ -284,7 +284,6 @@ public static class UiDialogHost
                 {
                     Header = Localizer.T("settings.section.devices"),
                     Fields = { devices },
-                    // Кнопка установки драйвера только на Windows.
                     Extras = OperatingSystem.IsWindows()
                         ? [
                             new WindowExtraButton

@@ -17,7 +17,6 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 ARCH="${1:-arm64}"
-# .NET RID для Intel Mac - osx-x64 (не osx-x86_64, иначе NETSDK1003)
 case "$ARCH" in
     x86_64|intel) RID="osx-x64" ;;
     arm64|aarch64) RID="osx-arm64" ;;
@@ -82,8 +81,6 @@ pkgbuild --root "$APP" --identifier "$BUNDLE_ID" --version "$VERSION" \
 # --- 5. Финальный .pkg ---
 echo "--- Building final .pkg (productbuild) ---"
 mkdir -p "$ROOT/dist"
-# Собственный Distribution.xml с <title>: --synthesize оставляет title пустым,
-# и установщик показывает «Добро пожаловать в Установщик <>!».
 cat > "$BUILD/Distribution.xml" <<DIST
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="1">
