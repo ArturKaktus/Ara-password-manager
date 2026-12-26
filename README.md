@@ -8,7 +8,7 @@
 Хранит записи в зашифрованном файле `.kkd`.
 
 <p align="center">
-  <b>⬇️ Скачать: <a href="https://github.com/milovidovartur/Ara-password-manager/releases">Releases -> AraPM-Setup.exe</a></b>
+  <b>⬇️ Скачать: <a href="https://github.com/ArturKaktus/Ara-password-manager/releases">Releases</a></b>
 </p>
 
 ## Технологии
@@ -21,9 +21,4 @@
 
 ## Сборка из исходников
 
-Нужны Rust toolchain и .NET SDK:
-
-```powershell
-.\scripts\build.ps1          # полная сборка
-.\installer\build.ps1        # + установщик (Inno Setup)
-```
+[Сборщики под разные системы](https://github.com/ArturKaktus/Ara-password-manager/blob/master/installer/README.md)
