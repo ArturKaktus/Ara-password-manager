@@ -17,7 +17,9 @@
 
 $ErrorActionPreference = "Stop"
 
-$RepoRoot = Split-Path $PSScriptRoot -Parent -Parent
+# Скрипт лежит в installer\windows\, поэтому корень репозитория - на два
+# уровня выше (Split-Path не принимает -Parent дважды - вложенный вызов).
+$RepoRoot = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $UiDir = Join-Path $RepoRoot "ui\AraPM.Desktop"
 $Csproj = Join-Path $UiDir "AraPM.Desktop.csproj"
 $PublishDir = Join-Path $UiDir "bin\publish-win-x64"

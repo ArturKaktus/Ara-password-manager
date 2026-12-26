@@ -18,7 +18,7 @@ members = ["ara-core", "ara-kakadu", "ara-bridge", "ara-cli"]
 
 [workspace.package]
 edition = "2021"
-version = "1.0.0"
+version = "1.0.1"
 
 [profile.release]
 opt-level = 2
