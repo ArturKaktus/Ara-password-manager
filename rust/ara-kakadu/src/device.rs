@@ -58,14 +58,20 @@ impl KakaduDevice {
 
     /// Быстрый пинг конкретного порта: открыть, `cWAY`, закрыть.
     ///
-    /// Используется сканером для перебора портов.
+    /// Используется сканером для перебора портов. Повторов нет: если
+    /// порт чужой, сканер просто пойдёт дальше - а повторные попытки
+    /// растянули бы поиск на десятки секунд на каждом порту.
     pub fn ping(port_name: &str) -> bool {
         log::debug!("пинг порта {port_name} (проверка при сканировании)");
+        let settings = ProtocolSettings {
+            max_retries: 0,
+            ..ProtocolSettings::default()
+        };
         match serial::open(port_name) {
             Ok(mut port) => {
                 // Устройство при открытии шлёт баннер - сначала сливаем его.
                 serial::drain_banner(&mut *port, Duration::from_millis(800));
-                protocol::send_way(&mut *port, &ProtocolSettings::default())
+                protocol::send_way(&mut *port, &settings)
                     .map(|info| info.is_some())
                     .unwrap_or(false)
             }
