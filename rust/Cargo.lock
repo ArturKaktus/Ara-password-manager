@@ -65,7 +65,7 @@ dependencies = [
 
 [[package]]
 name = "ara-bridge"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "ara-core",
  "ara-kakadu",
@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "ara-cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "ara-core",
  "ara-kakadu",
@@ -88,7 +88,7 @@ dependencies = [
 
 [[package]]
 name = "ara-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "aes",
  "cipher",
@@ -102,7 +102,7 @@ dependencies = [
 
 [[package]]
 name = "ara-kakadu"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "ara-core",
  "log",
