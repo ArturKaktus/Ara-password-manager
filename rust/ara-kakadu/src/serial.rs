@@ -22,9 +22,17 @@ const QUIET_GAP: Duration = Duration::from_millis(150);
 
 /// Список доступных последовательных портов (имена COM-портов).
 pub fn list_ports() -> Result<Vec<String>, CoreError> {
-    available_ports()
+    let mut ports: Vec<String> = available_ports()
         .map(|ports| ports.into_iter().map(|info| info.port_name).collect())
-        .map_err(|e| CoreError::DeviceError(format!("failed to list ports: {e}")))
+        .map_err(|e| CoreError::DeviceError(format!("failed to list ports: {e}")))?;
+
+    // На macOS IOKit отдаёт каждому устройству два имени: `/dev/cu.*`
+    // (для связи) и `/dev/tty.*` (dial-in). Открытие `tty.*` может
+    // зависнуть в ожидании линии, поэтому оставляем только `cu.*`.
+    #[cfg(target_os = "macos")]
+    ports.retain(|p| p.starts_with("/dev/cu."));
+
+    Ok(ports)
 }
 
 /// Открывает порт с параметрами Kakadu.
