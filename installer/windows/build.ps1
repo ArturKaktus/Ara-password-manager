@@ -1,32 +1,31 @@
 <#
 .SYNOPSIS
-    Сборка установщика «Менеджера паролей Ara»:
-    1. Версия берётся из ui\AraPM.Desktop.csproj (<Version>).
+    Сборка Windows-инсталлятора «Менеджера паролей Ara» (Inno Setup .exe):
+    1. Версия берётся из файла VERSION в корне репозитория.
     2. UI публикуется self-contained (win-x64) — .NET-рантайм встроен,
        на целевой системе .NET ставить не нужно.
-    3. Inno Setup компилирует installer\AraPM.iss в dist\.
+    3. Inno Setup компилирует installer\windows\AraPM.iss в dist\.
 
 .DESCRIPTION
     Требуется: dotnet, Inno Setup 6 (ISCC.exe), собранный мост
     ui\AraPM.Desktop\Native\ara-bridge.exe (кладёт scripts\build.ps1).
 
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File installer\build.ps1
+    powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1
 #>
 
 $ErrorActionPreference = "Stop"
 
-$RepoRoot = Split-Path $PSScriptRoot -Parent
+$RepoRoot = Split-Path $PSScriptRoot -Parent -Parent
 $UiDir = Join-Path $RepoRoot "ui\AraPM.Desktop"
 $Csproj = Join-Path $UiDir "AraPM.Desktop.csproj"
 $PublishDir = Join-Path $UiDir "bin\publish-win-x64"
 $DistDir = Join-Path $RepoRoot "dist"
 $Iscc = Join-Path $env:LOCALAPPDATA "Programs\Inno Setup 6\ISCC.exe"
 
-# --- 1. Версия из приложения ---
-[xml]$csprojXml = Get-Content $Csproj
-$version = $csprojXml.Project.PropertyGroup.Version
-if (-not $version) { throw "Version not found in $Csproj" }
+# --- 1. Версия из единого источника (VERSION в корне) ---
+$version = ([System.IO.File]::ReadAllText((Join-Path $RepoRoot "VERSION"))).Trim()
+if (-not $version) { throw "VERSION file is empty" }
 Write-Host "Version: $version" -ForegroundColor Cyan
 
 # --- 2. Мост ядра должен быть на месте ---

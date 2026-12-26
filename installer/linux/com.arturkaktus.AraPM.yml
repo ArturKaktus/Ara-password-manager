@@ -1,0 +1,45 @@
+id: com.arturkaktus.AraPM
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: AraPM.Desktop
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=home
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/man
+  - /share/doc
+
+modules:
+  # UI-приложение: self-contained публикация (dotnet publish) уже
+  # содержит .NET-рантайм, поэтому в рантайм-модуль ничего не ставим.
+  # Мост ядра ara-bridge собирается из исходников и кладётся рядом.
+  - name: ara-bridge
+    build-commands:
+      - cargo build --release -p ara-bridge
+      - install -Dm755 target/release/ara-bridge /app/bin/ara-bridge
+    sources:
+      - type: git
+        url: https://github.com/ArturKaktus/Ara-password-manager.git
+        branch: rust-rewrite
+
+  # UI: берём готовую публикацию из ui/AraPM.Desktop/bin/publish-linux-x64
+  # (её кладёт scripts/build.ps1 -SkipRust / dotnet publish на Linux).
+  - name: ara-pm-desktop
+    build-commands:
+      - mkdir -p /app/bin
+      - cp -R . /app/bin/
+      - install -Dm644 ara-pm.desktop /app/share/applications/ara-pm.desktop
+      - install -Dm644 assets/ara-transparent.png /app/share/icons/hicolor/256x256/apps/ara-pm.png
+    sources:
+      - type: dir
+        path: ../../ui/AraPM.Desktop/bin/publish-linux-x64
+      - type: file
+        path: ara-pm.desktop
+      - type: file
+        path: assets/ara-transparent.png
