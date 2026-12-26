@@ -41,8 +41,12 @@
              с приложением - их использует кнопка установки в настройках. -->
         <None Include="Drivers/**" CopyToOutputDirectory="PreserveNewest" />
         <!-- Мост ядра: build.ps1 кладёт его в Native\, сюда же копируется
-             при сборке - приложение ищет exe в папке Native\. -->
-        <None Include="Native/ara-bridge.exe" CopyToOutputDirectory="PreserveNewest" />
+             при сборке - приложение ищет его в папке Native\.
+             Имя бинарника зависит от ОС (на macOS/Linux нет .exe),
+             поэтому каждый вариант копируется только если файл существует -
+             иначе MSB3030 при публикации под другую платформу. -->
+        <None Include="Native/ara-bridge.exe" Condition="Exists('$(MSBuildProjectDirectory)/Native/ara-bridge.exe')" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="Native/ara-bridge" Condition="Exists('$(MSBuildProjectDirectory)/Native/ara-bridge')" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
 </Project>

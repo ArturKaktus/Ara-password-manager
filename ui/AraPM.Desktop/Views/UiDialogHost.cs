@@ -284,17 +284,16 @@ public static class UiDialogHost
                 {
                     Header = Localizer.T("settings.section.devices"),
                     Fields = { devices },
-                    // Установка драйвера устройства: файлы лежат в папке
-                    // Drivers рядом с приложением, pnputil запросит
-                    // администратора (UAC).
-                    Extras =
-                    [
-                        new WindowExtraButton
-                        {
-                            TextKey = "btn.install_driver",
-                            Action = async () => await DriverInstaller.InstallAsync().ConfigureAwait(false),
-                        },
-                    ],
+                    // Кнопка установки драйвера только на Windows.
+                    Extras = OperatingSystem.IsWindows()
+                        ? [
+                            new WindowExtraButton
+                            {
+                                TextKey = "btn.install_driver",
+                                Action = async () => await DriverInstaller.InstallAsync().ConfigureAwait(false),
+                            },
+                        ]
+                        : [],
                 },
             ],
             // «Ок»: применить настройки (Save + PropertyChanged поднимут
