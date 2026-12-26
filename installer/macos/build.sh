@@ -17,6 +17,12 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 VERSION="$(tr -d '[:space:]' < "$ROOT/VERSION")"
 ARCH="${1:-arm64}"
+# .NET RID для Intel Mac - osx-x64 (не osx-x86_64, иначе NETSDK1003)
+case "$ARCH" in
+    x86_64|intel) RID="osx-x64" ;;
+    arm64|aarch64) RID="osx-arm64" ;;
+    *) RID="osx-$ARCH" ;;
+esac
 UI="$ROOT/ui/AraPM.Desktop"
 APP_NAME="Ara Password Manager"
 BUNDLE_ID="com.arturkaktus.arapm"
@@ -34,9 +40,9 @@ BRIDGE="$ROOT/rust/target/release/ara-bridge"
 [ -f "$BRIDGE" ] || { echo "ara-bridge not built"; exit 1; }
 
 # --- 2. Публикация UI ---
-echo "--- Publishing UI (self-contained $ARCH) ---"
+echo "--- Publishing UI (self-contained $RID) ---"
 cd "$ROOT"
-dotnet publish "$UI/AraPM.Desktop.csproj" -c Release -r "osx-$ARCH" \
+dotnet publish "$UI/AraPM.Desktop.csproj" -c Release -r "$RID" \
     --self-contained true -o "$BUILD/publish"
 [ -d "$BUILD/publish" ] || { echo "dotnet publish failed"; exit 1; }
 

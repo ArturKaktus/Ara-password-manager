@@ -76,9 +76,12 @@ public sealed class RustBridgeClient : IAsyncDisposable
 
     /// Поиск исполняемого файла моста:
     /// 1) переменная окружения ARA_BRIDGE_PATH;
-    /// 2) <appdir>/Native/ara-bridge.exe (build.ps1 копирует туда);
-    /// 3) поиск вверх от AppContext.BaseDirectory: rust/target/release/ara-bridge.exe
+    /// 2) <appdir>/Native/ara-bridge[.exe] (build.ps1 копирует туда);
+    /// 3) рядом с самим исполняемым файлом (так мост лежит в .app-бандле
+    ///    macOS и в flatpak-сборке Linux);
+    /// 4) поиск вверх от AppContext.BaseDirectory: rust/target/release/...
     ///    (максимум 6 уровней).
+    /// Имя бинарника зависит от ОС: на Windows это ara-bridge.exe.
     public static string? ResolveBridgePath()
     {
         var fromEnv = Environment.GetEnvironmentVariable("ARA_BRIDGE_PATH");
@@ -87,16 +90,24 @@ public sealed class RustBridgeClient : IAsyncDisposable
             return Path.GetFullPath(fromEnv);
         }
 
-        var native = Path.Combine(AppContext.BaseDirectory, "Native", "ara-bridge.exe");
+        string bridgeName = OperatingSystem.IsWindows() ? "ara-bridge.exe" : "ara-bridge";
+
+        var native = Path.Combine(AppContext.BaseDirectory, "Native", bridgeName);
         if (File.Exists(native))
         {
             return native;
         }
 
+        var beside = Path.Combine(AppContext.BaseDirectory, bridgeName);
+        if (File.Exists(beside))
+        {
+            return beside;
+        }
+
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         for (int i = 0; i < MaxWalkUpLevels && dir != null; i++)
         {
-            var candidate = Path.Combine(dir.FullName, "rust", "target", "release", "ara-bridge.exe");
+            var candidate = Path.Combine(dir.FullName, "rust", "target", "release", bridgeName);
             if (File.Exists(candidate))
             {
                 return candidate;
