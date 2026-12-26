@@ -4,7 +4,7 @@
 
 | ОС | Инструменты |
 |---|---|
-| **Windows** | .NET SDK, Inno Setup 6 (`ISCC.exe` в `%LOCALAPPDATA%\Programs\Inno Setup 6\`), собранный мост `ui\AraPM.Desktop\Native\ara-bridge.exe` (кладёт `scripts\build.ps1`) |
+| **Windows** | .NET SDK, Inno Setup 6 (`ISCC.exe` в `%LOCALAPPDATA%\Programs\Inno Setup 6\`), Rust (cargo) |
 | **macOS** | Xcode Command Line Tools, .NET SDK, Rust (cargo) |
 | **Linux** | `flatpak`, `flatpak-builder`, .NET SDK, Rust (cargo) |
 
@@ -12,7 +12,7 @@
 
 Запускать из корня репозитория (скрипты сами находят пути):
 
-**Windows** (в PowerShell):
+**Windows** (в PowerShell, из корня репозитория — одна команда):
 ```powershell
 powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1
 ```
