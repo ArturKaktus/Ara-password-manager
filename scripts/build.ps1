@@ -30,8 +30,7 @@ $NativeDir = Join-Path $UiDir "Native"
 
 # --- 0. Версия: единственный источник - файл VERSION в корне репозитория ---
 # Синхронизируем rust/Cargo.toml (cargo не умеет читать версию из файла,
-# поэтому записываем её сюда же). UI-проект читает VERSION сам, а
-# установщик - из csproj.
+# поэтому записываем её сюда же).
 $VersionFile = Join-Path $RepoRoot "VERSION"
 if (-not (Test-Path $VersionFile)) { throw "VERSION file not found in $RepoRoot" }
 $version = ([System.IO.File]::ReadAllText($VersionFile)).Trim()
