@@ -6,7 +6,7 @@
 use std::io::ErrorKind;
 use std::time::Duration;
 
-use serialport::{available_ports, new, DataBits, Parity, SerialPort, StopBits};
+use serialport::{available_ports, new, DataBits, Parity, SerialPortType, StopBits, SerialPort};
 
 use ara_core::error::CoreError;
 
@@ -21,10 +21,27 @@ pub const SETTLE_DELAY: Duration = Duration::from_millis(100);
 const QUIET_GAP: Duration = Duration::from_millis(150);
 
 /// Список доступных последовательных портов (имена COM-портов).
+///
+/// Bluetooth-порты отсеиваются: Kakadu подключается по USB, а пинг
+/// Bluetooth-портам обходится в секунды таймаутов на каждый - при
+/// двух-трёх наушниках рядом сканирование растягивается на десятки
+/// секунд.
 pub fn list_ports() -> Result<Vec<String>, CoreError> {
-    available_ports()
-        .map(|ports| ports.into_iter().map(|info| info.port_name).collect())
-        .map_err(|e| CoreError::DeviceError(format!("failed to list ports: {e}")))
+    let mut ports: Vec<String> = available_ports()
+        .map(|ports| ports
+            .into_iter()
+            .filter(|info| !matches!(info.port_type, SerialPortType::BluetoothPort))
+            .map(|info| info.port_name)
+            .collect())
+        .map_err(|e| CoreError::DeviceError(format!("failed to list ports: {e}")))?;
+
+    // На macOS IOKit отдаёт каждому устройству два имени: `/dev/cu.*`
+    // (для связи) и `/dev/tty.*` (dial-in). Открытие `tty.*` может
+    // зависнуть в ожидании линии, поэтому оставляем только `cu.*`.
+    #[cfg(target_os = "macos")]
+    ports.retain(|p| p.starts_with("/dev/cu."));
+
+    Ok(ports)
 }
 
 /// Открывает порт с параметрами Kakadu.

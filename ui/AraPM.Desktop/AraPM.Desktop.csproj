@@ -5,9 +5,10 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <!-- Версия приложения: её читает окно «О программе» из сборки.
-             При новом релизе поменять здесь, в коде ничего править не нужно. -->
-        <Version>1.0.0</Version>
+        <!-- Единственный источник версии - файл VERSION в корне репозитория.
+             Окно «О программе» читает её из сборки; установщик - из csproj.
+             При новом релизе правим только VERSION. -->
+        <Version>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)\..\..\VERSION').Trim())</Version>
         <!-- Compiled bindings: опечатка в пути привязки = ошибка компиляции, а не тихий отказ. -->
         <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
         <!-- Иконка приложения (exe и ярлыки): файл лежит в Assets\. -->

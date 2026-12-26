@@ -28,6 +28,20 @@ $RustDir = Join-Path $RepoRoot "rust"
 $UiDir = Join-Path $RepoRoot "ui\AraPM.Desktop"
 $NativeDir = Join-Path $UiDir "Native"
 
+# --- 0. Версия: единственный источник - файл VERSION в корне репозитория ---
+# Синхронизируем rust/Cargo.toml (cargo не умеет читать версию из файла,
+# поэтому записываем её сюда же).
+$VersionFile = Join-Path $RepoRoot "VERSION"
+if (-not (Test-Path $VersionFile)) { throw "VERSION file not found in $RepoRoot" }
+$version = ([System.IO.File]::ReadAllText($VersionFile)).Trim()
+$CargoManifest = Join-Path $RustDir "Cargo.toml"
+# Читаем и пишем через .NET: UTF-8 без BOM, иначе кириллица в комментариях
+# Cargo.toml побьётся (Get-Content в Windows PowerShell читает как ANSI).
+$cargoText = [System.IO.File]::ReadAllText($CargoManifest)
+$cargoText = $cargoText -replace '(?m)^version = "[^"]*"', "version = `"$version`""
+[System.IO.File]::WriteAllText($CargoManifest, $cargoText, (New-Object System.Text.UTF8Encoding($false)))
+Write-Host "Version: $version (synced to rust/Cargo.toml)" -ForegroundColor Cyan
+
 Write-Host "=== Ara PM Build ===" -ForegroundColor Cyan
 
 # --- 1. Rust ---
