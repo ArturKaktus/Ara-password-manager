@@ -82,7 +82,17 @@ pkgbuild --root "$APP" --identifier "$BUNDLE_ID" --version "$VERSION" \
 # --- 5. Финальный .pkg ---
 echo "--- Building final .pkg (productbuild) ---"
 mkdir -p "$ROOT/dist"
-productbuild --synthesize --package "$BUILD/payload.pkg" "$BUILD/Distribution.xml"
+# Собственный Distribution.xml с <title>: --synthesize оставляет title пустым,
+# и установщик показывает «Добро пожаловать в Установщик <>!».
+cat > "$BUILD/Distribution.xml" <<DIST
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+    <title>$APP_NAME</title>
+    <options customize="never" require-scripts="false" hostArchitectures="$ARCH"/>
+    <choices-clear/>
+    <pkg-ref id="$BUNDLE_ID"/>
+</installer-gui-script>
+DIST
 productbuild --distribution "$BUILD/Distribution.xml" --package-path "$BUILD" \
     "$ROOT/dist/AraPM-$VERSION-macos-$ARCH.pkg"
 
